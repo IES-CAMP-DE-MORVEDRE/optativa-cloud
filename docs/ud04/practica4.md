@@ -122,7 +122,7 @@
 16.- Ahora crea otro archivo desde el `Servidor-B`:
 
    ```bash
-   echo "Creado desde Servidor-B" | sudo tee mnt/efs/otro.txt
+   echo "Creado desde Servidor-B" | sudo tee /mnt/efs/otro.txt
    ```
 
 17.- Comprueba desde el `Servidor-A` que aparece el nuevo archivo:

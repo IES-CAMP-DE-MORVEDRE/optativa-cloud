@@ -108,7 +108,7 @@ Creación de un volumen EBS y montaje en varias instancias EC2.
 12.- Muestra el contenido del archivo creado:
 
    ```bash
-   echo cat /datos/info.txt
+   cat /datos/info.txt
    ```
 
 ---
