@@ -25,13 +25,14 @@ ___
 
 2.-	Creamos una Base de Datos:
 
-- Seleccionamos el método de *creación estándar*.
+- Seleccionamos el método de *Crear BBDD con configuración completa*.
 - Como motor de base de datos elegimos **MySQL**.
-- La plantilla sobre la que se va a basar será **Entorno de pruebas** (las demás no son aptas para el laboratorio).
+- Seleccionamos el método de *Configuración Completa*.
+- La plantilla sobre la que se va a basar será **Capa gratuita** (las demás no son aptas para el laboratorio).
 - Disponibilidad Implementación de una instanciade base de datos de zona de disponibilidad única (1 instancia)
 - Ponemos un nombre de servidor que debe ser único en nuestra cuenta de AWS. Introduce uno que lleve tu nombre o iniciales.
 - Asignamos nombre de usuario administrador y su contraseña.
-- Dejamos las opciones por defecto del tamaño de la instancia y el almacenamiento.
+- Dejamos las opciones por defecto del tamaño de la instancia (clase t) y el almacenamiento.
 - No vamos a conectar nuestra BBDD a ninguna instancia EC2, y dejamos la BBDD en la VPC por defecto (*Default VPC*).
 - **Importante**: Permitimos el *Acceso Público* a nuestra BBDD. Esto generará una IP Pública para poder conectarnos desde Internet.
 - Creamos un nuevo *grupo de seguridad*, por ejemplo *bbdd-sg*
@@ -40,7 +41,7 @@ ___
 <br>
 
 !!! note "Nota"
-    Podríamos haber seleccionado el **método de creación rápida**, que nos pide muchos menos parámetros para crear la BBDD, pero nos habría dejado la opción de **Permitir Acceso Público** como **NO**. Ello implica que nos tocaría acceder a modificar los parámetros una vez creada la BBDD para permitir ese acceso público, y además deberíamos permitir la regla de entrada correspondiente en el grupo de seguridad.  
+    Podríamos haber seleccionado el **método de creación sencilla**, que nos pide muchos menos parámetros para crear la BBDD, pero nos habría dejado la opción de **Permitir Acceso Público** como **NO**. Ello implica que nos tocaría acceder a modificar los parámetros una vez creada la BBDD para permitir ese acceso público, y además deberíamos permitir la regla de entrada correspondiente en el grupo de seguridad.  
     
 !!! warning "Atención"
     Cuando hemos creado el grupo de seguridad, si no modificamos nada, por defecto AWS permite el acceso a la BBDD desde una **única IP**. Esto es importante tenerlo en cuenta. Si luego intentamos acceder desde otro equipo, o desde el mismo pero en otra red **(cambia nuestra IP Pública)**, no podremos conectarnos.
