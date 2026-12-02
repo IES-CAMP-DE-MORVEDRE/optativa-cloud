@@ -73,9 +73,11 @@ ___
 
 5.-	Ahora sí creamos una Base de Datos RDS:
 
-- Seleccionamos el método de *creación estándar*.
+- Seleccionamos el método de *Crear BBDD con configuración completa*.
 - Como motor de base de datos elegimos **MySQL**.
-- La plantilla sobre la que se va a basar será **Entorno de pruebas** (las demás no son aptas para el laboratorio).
+- Seleccionamos el método de *Configuración Completa*.
+- La plantilla sobre la que se va a basar será **Capa gratuita** (las demás no son aptas para el laboratorio).
+- Disponibilidad Implementación de una instanciade base de datos de zona de disponibilidad única (1 instancia)
 - Ponemos un nombre para la instancia de base de datos que debe ser único en nuestra cuenta de AWS. Pon el nombre **bbddapellido**, sustituye apellido por el tuyo
 - Asignamos nombre de usuario administrador y su contraseña.
 - Dejamos las opciones por defecto del tamaño de la instancia y el almacenamiento.
@@ -95,7 +97,7 @@ ___
 
 `mysql -h bbddtema5p2.cwhda7oxrrck.us-east-1.rds.amazonaws.com -u admin -p`
 
-Puedes encontrar el parámetro `-h` en la pestaña de **conectividad y seguridad**de la base de datos.
+Puedes encontrar el parámetro `-h` en el apartado de **Punto de conexión** de la pestaña de **conectividad y seguridad** de la base de datos.
 
 <img src="../images/ud05/bbdd_04.png">
 

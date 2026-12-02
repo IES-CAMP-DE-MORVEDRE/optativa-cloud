@@ -4,7 +4,7 @@
 
 En este ejercicio trabajarás con una base de datos **NoSQL**
 
-### PREPARACIÓN CLI
+### Preparación de la CLI
 
 Para comenzar esta práctica, previamente es necesario tener instalada y configurada la interfaz de línea de comandos de AWS
 
@@ -12,7 +12,7 @@ A continuación, se debe configurar la AWS CLI con las credenciales del AWS Acad
 
 Como ya sabemos copiamos las credenciales al archivo credentials de aws
 
-### CREACIÓN DE LA TABLA DE AMAZON DYNAMO DB
+### Creación de la tabla de Amazon DynamoDB
 
 Para crear la tabla de Amazon DynamoDB de esta práctica, accederemos a la consola de Amazon DynamoDB y, desde la opción Tables del menú lateral, presionamos el botón Create table:
 
@@ -20,25 +20,25 @@ Para crear la tabla de Amazon DynamoDB de esta práctica, accederemos a la conso
 
 (Mediante la consola de Administración de AWS) En el asistente que aparece a continuación, introduciremos el nombre de la tabla y los atributos que componen la clave primaria y sus correspondientes descriptores de tipos de datos, tal y como se indica a continuación:
 
-* Table name: curso
-* Partition key: modulo (String)
-* Sort key: alumno (String)
+* **Table name**: curso
+* **Partition key**: modulo (String)
+* **Sort key**: alumno (String)
 
 El resto de las opciones las dejamos en sus valores por defecto y presionamos el botón **Create table**
 
 <img src="../images/ud05/bbdd_p2.png">
 
-Tras el proceso de creación, podremos comprobar en la Consola de Administración del servicio Amazon DynamoDB que nuestra tabla se ha creado correctamente
+Tras el proceso de creación, podremos comprobar en la Consola de Administración del servicio Amazon DynamoDB que nuestra tabla se ha creado correctamente.
 
 Por último, vamos a poblar nuestra tabla de Amazon DynamoDB. Para ello ejecutamos el script que realizará tal función:
 
-Descarga el scrip cargar-datos.sh y el archivo .json con los items
+Descarga el scrip cargar-datos.sh y el archivo .json con los items.
 
 [Descargar cargar datos](./dynamodb/cargar-datos.sh)  
 
 [Descargar items](./dynamodb/elementos/items-1.json)
 
-Ahora ejecuta el script que poblará la base de datos de aws con la información que tiene en el archivo items-1.json
+Ahora ejecuta el script que poblará la base de datos de aws con la información que tiene en el archivo items-1.json.
 
 `./cargar-datos.sh`
 
@@ -48,7 +48,7 @@ Tras esta operación, podremos volver a la Consola de Administración del servic
 
 La tabla creada contiene información simulada de calificaciones de alumnos en diferentes asignaturas.
 
-### MANIPULACIÓN DE AMAZON DYNAMO DB
+### Manipulación de Amazon DynamoDB
 
 Amazon DynamoDB dispone de las siguientes operaciones para manipular los datos de una tabla:
 
@@ -60,7 +60,7 @@ Amazon DynamoDB dispone de las siguientes operaciones para manipular los datos d
 * **Scan**. Permite recuperar un conjunto de elementos de todas las particiones de una tabla de
   Amazon DynamoDB
 
-Ahora vamos a realizar algún ejemplo de manipulación de datos sobre esta base de datos mediante aws cli
+Ahora vamos a realizar algún ejemplo de manipulación de datos sobre esta base de datos mediante aws cli.
 
 #### Operación 1: Obtener las calificaciones del alumno Paco Pandereta en el módulo de Historia
 

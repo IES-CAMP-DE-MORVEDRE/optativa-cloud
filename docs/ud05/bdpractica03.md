@@ -46,13 +46,12 @@ ___
 
 2.-	Creamos una Base de Datos:
 
-- Seleccionamos el método de *creación estándar*.
+- Seleccionamos el método de creación *Cofiguración completa*.
 - Como motor de base de datos elegimos **Aurora (MySQL Compatible)**.
+- En el método de creación seleccionamos **Configuración Completa**.
 - La plantilla sobre la que se va a basar será **Desarrollo y pruebas** (las demás no son aptas para el laboratorio).
-- Ponemos un nombre de servidor que debe ser único en nuestra cuenta de AWS. Introduce uno que lleve tu nombre o iniciales.
-- Asignamos nombre de usuario administrador y su contraseña (**Credenciales Autoadministrado**).
-- El Almacenamiento del clúster lo configuramos como **Aurora Estándar**.
-- En la configuración de la instancia seleccionamos **Clases ampliables (incluye calses t)**, pues con el de *Clases optimizadas para memoria* no tendremos permisos de creación en el laboratorio.
+- En el apartado de *Tipo de escalabilidad del clúster* seleccionamos **Aprovisionada** y como tipo de la instancia seleccionamos las **clases ampliables (incluye clases t)**, pues con el de *Clases optimizadas para memoria* no tendremos permisos de creación en el laboratorio.
+- Elegimos un tamaño de instancia **db.t3.medium**.
 
 !!! note "Serverless"
     La opción de crear un cluster **Sin servidor** (*Serverless*) sería apropiada para los siguientes casos:
@@ -63,11 +62,12 @@ ___
 
     Esta práctica entraría en uno de estos casos, pero en el laboratorio **no tenemos permisos** para crear este tipo de clústers.
 
-
-- Elegimos un tamaño de instancia **db.t3.medium**.
+- Ponemos un nombre de servidor que debe ser único en nuestra cuenta de AWS. Introduce uno que lleve tu nombre o iniciales.
+- Asignamos nombre de usuario administrador y su contraseña (**Credenciales Autoadministrado**).
+- El Almacenamiento del clúster lo configuramos como **Aurora Estándar**.
 - En disponibilidad y durabilidad seleccionamos la opción de **creación de un nodo de lectura en una AZ diferente**. De esta manera, haremos un despliegue MultiAZ. Tendremos una instancia de lectura en otra zona de disponibilidad (AZ), lo cual nos permite tener alta disponibilidad y una conmutación por error alta. Es decir, si falla la instancia principal, esta réplica ocupará su lugar en un tiempo reducido.
-- Por simplificar, en conectividad selecionamos que **No se conecte a una EC2**. Ya sabemos que esto no es lo recomendable, pues no es seguro dejar expuesto el accedo a la base de datos desde Internet.
-- Activamos la opción **Sí de Acceso Público** (insistimos en la peligrosidad de esta opción) y le ponemos nombre al nuevo grupo de seguridad: **grupo-seguridad-acceso-aurora**
+- Por simplificar, en conectividad selecionamos que **No se conecte a una EC2**. Ya sabemos que esto no es lo recomendable, pues no es seguro dejar expuesto el acceso a la base de datos desde Internet.
+- Activamos la opción **Sí de Acceso Público** (insistimos en la peligrosidad de esta opción) y le ponemos nombre al nuevo grupo de seguridad: **grupo-seguridad-acceso-aurora**. No dejes el grupo de seguridad por defecto, pues no nos permitirá conectarnos desde nuestra máquina local.
 - Desactivamos la **Monitorización mejorada** (por tema de permisos también).
 - Creamos la base de datos.
 - Ignoramos el mensaje de instalar Complementos sugeridos y esperamos a que se cree nuestro clúster Aurora.
@@ -110,7 +110,7 @@ ___
 3.- Copia el endpoint escritor del cluster y accede a él desde tu máquina local mediante `mysql`.
 
 ```
-mysql -h database-jrpm.cluster-c5gac0s6ydn6.us-east-1.rds.amazonaws.com -u admin -p
+mysql -h database-jrpm.cluster-comh1doa8jvp.us-east-1.rds.amazonaws.com -u admin -p
 ```
 
 Comprueba que puedes crear una base de datos:

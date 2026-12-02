@@ -35,7 +35,7 @@ ___
 - Dejamos las opciones por defecto del tamaño de la instancia (clase t) y el almacenamiento.
 - No vamos a conectar nuestra BBDD a ninguna instancia EC2, y dejamos la BBDD en la VPC por defecto (*Default VPC*).
 - **Importante**: Permitimos el *Acceso Público* a nuestra BBDD. Esto generará una IP Pública para poder conectarnos desde Internet.
-- Creamos un nuevo *grupo de seguridad*, por ejemplo *bbdd-sg*
+- Creamos un nuevo *grupo de seguridad*, por ejemplo *gs-bbdd*
 - Los demás campos los dejamos por defecto.
 
 <br>
@@ -49,13 +49,18 @@ ___
 <br>
 ___
 
-3.-	Una vez creado el recurso accedemos a él y en el apartado **Conectividad y seguridad** comprobamos el endpoint y el puerto por al cual accederemos. **Copiamos el punto de enlace en el portapapeles.**
-
-Comprobamos también que se nos ha asociado el nuevo grupo de seguridad que hemos creado.
+3.-	Una vez creado el recurso comprobamos los **detalles de conexión**. Podemos acceder al apartado **Conectividad y seguridad** y comprobar el endpoint y el puerto por al cual accederemos. **Copiamos el punto de enlace en el portapapeles.**
 
 <br>
 
-<img src="../images/ud05/BBDD_01.png">
+<img src="../images/ud05/BBDD_01.jpg">
+
+<br>
+
+Comprobamos también que se nos ha asociado el nuevo grupo de seguridad que hemos creado.
+<br>
+
+<img src="../images/ud05/BBDD_02.png">
 <br>
 ___
 
@@ -64,19 +69,18 @@ ___
 <br>
 ___
 
-5.-	Volvemos al apartado de *Conectividad y seguridad* y accedemos al grupo de seguridad *bbdd-sg* que se nos ha creado para ver las reglas de firewall que nos ha puesto por defecto. En las reglas de entrada comprobamos que se ha creado la regla para permitir conexiones desde nuestra IP local a la BBDD por el puerto de MySQL (3306).
+5.-	Volvemos al apartado de *Conectividad y seguridad* y accedemos al grupo de seguridad *gs-bbdd* que se nos ha creado para ver las reglas de firewall que nos ha puesto por defecto. En las reglas de entrada comprobamos que se ha creado la regla para permitir conexiones desde nuestra IP local a la BBDD por el puerto de MySQL (3306).
 
-<br>
 
-<img src="../images/ud05/BBDD_02.png">
-<br>
 ___
 
 ### Conexión a la BBDD
 
 6.-	En nuestra máquina local establacemos una conexión mediante un cliente de MySQL de línea de comandos, indicando la cadena de conexión y el usuario que hemos definido como administrador. En el parámetro host `-h` ponemos el nombre del servidor (endpoint que hemos copiado en el portapapeles) y en el parámetro de usuario `-u` el nombre del usuario. Para que nos solicite el password indicamos el parámetro `-p`.
 
-`mysql -h database-jrpm.cruqs8qiedha.us-east-1.rds.amazonaws.com -u admin -p`
+```
+mysql -h database-jrpm.comh1doa8jvp.us-east-1.rds.amazonaws.com -u admin -p
+```
 
 Una vez comprobada la conexión, cerramos la sesión:
 
@@ -96,7 +100,7 @@ ___
 8.- Ejecutamos las instrucciones SQL que hay en el contenido del fichero descargado. Basta con redireccionar la entrada del comando `mysql` con el fichero descargado de nombre `asir.sql`.
 
 ```
-mysql -h database-jrpm.cruqs8qiedha.us-east-1.rds.amazonaws.com -u admin -p < asir.sql
+mysql -h database-jrpm.comh1doa8jvp.us-east-1.rds.amazonaws.com -u admin -p < asir.sql
 ```
 
 <br>
@@ -105,7 +109,7 @@ ___
 9.- Comprobamos que se ha ejecutado correctamente y se ha creado la base de datos y la tabla correspondiente. Para ello volvemos a iniciar una conexión en el servidor MySQL y ejecutamos la consulta correspondiente:
 
 ```bash
-mysql -h database-jrpm.cruqs8qiedha.us-east-1.rds.amazonaws.com -u admin -p
+mysql -h database-jrpm.comh1doa8jvp.us-east-1.rds.amazonaws.com -u admin -p
 ```
 
 ```sql
