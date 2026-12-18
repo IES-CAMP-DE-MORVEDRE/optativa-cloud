@@ -22,7 +22,7 @@ Creación de una función Lambda básica.
     - **Crear desde cero**.
     - **Nombre de la función:** debe ser único en la región (por ejemplo: `lambda-tusiniciales`).
     - **Versión ejecutable:** especificamos el lenguaje de programación que vamos a usar (**Python 3.14**)
-    - **Rol de ejecución predeterminado:** Usar un rol existente (**LabRole**)
+    - **Rol de ejecución personalizado:** Eñegir un rol existente (**LabRole**)
 
 - Deja todos los demás campos por defecto.
 - Crea la función pulsando **“Crear función”**.
