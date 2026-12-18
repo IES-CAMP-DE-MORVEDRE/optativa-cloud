@@ -10,7 +10,7 @@ Creación de una función Lambda que recibe parámetros en formato json meidante
 * Comprobación de los resultados devueltos por la función.
 
 !!!example "Descarga del software necesario"
-    Para probar el funcionamiento de la API es recomendable utilizar algún software para depurar y probar APIs como puede ser **Insomnia**, **Postman** u otros similares. Puedes descargar **Insomnia** en [https://insomnia.rest/](https://insomnia.rest/) válido para Windows, Linux y Mac o utilizar herramientas online ([hoppscotch](https://hoppscotch.io/), [Postman](https://www.postman.com/), etc.)
+    Para probar el funcionamiento de la API es recomendable utilizar algún software para depurar y probar APIs como puede ser **Insomnia**, **Postman** u otros similares. Puedes descargar **Insomnia** en [https://insomnia.rest/](https://insomnia.rest/) válido para Windows, Linux y Mac o utilizar herramientas online ([hoppscotch](https://hoppscotch.io/), [Postman](https://www.postman.com/), etc.), pero las **herramientas online pueden causar problemas con las reglas de seguridad CORS** y hacer que no funcione la llamada.
 
 ## Práctica a realizar
 
